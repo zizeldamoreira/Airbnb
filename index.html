@@ -1,51 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <title>Alto da Vila Progresso</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#006D77">
   <link rel="icon" href="https://raw.githubusercontent.com/RickyMoreira/AVP/main/favicon.ico" type="image/x-icon">
-  <meta property="og:title" content="Alto Da Vila Progresso">
+  <meta property="og:title" content="Alto da Vila Progresso">
   <meta property="og:description" content="Guia da Casa">
   <meta property="og:image" content="https://raw.githubusercontent.com/RickyMoreira/AVP/main/FrontDor.jpg">
   <meta property="og:type" content="website">
-  
-
-  <script>
-    function switchLanguage(lang) {
-      // Show/hide language sections
-      document.querySelectorAll('.lang-section').forEach(section => {
-        section.classList.remove('active');
-      });
-      const selectedSection = document.getElementById(lang);
-      if (selectedSection) {
-        selectedSection.classList.add('active');
-      }
-
-      // Update subheader
-      const subheader = document.getElementById('subheader-title');
-      const titles = {
-        pt: 'Guia da Casa',
-        en: 'House Guide',
-        es: 'Guía de la Casa'
-      };
-      subheader.textContent = titles[lang] || titles['pt'];
-
-      // Update voltage warning
-      const voltage = document.getElementById('voltage-warning');
-      const voltageMessages = {
-        pt: '⚠️ <strong>Atenção:</strong> Rede Elétrica 220V',
-        en: '⚠️ <strong>Attention:</strong> Electrical System 220V',
-        es: '⚠️ <strong>Atención:</strong> Red Eléctrica 220V'
-      };
-      voltage.innerHTML = `<p style="margin:0; font-size:1.05em; color:#444;">${voltageMessages[lang] || voltageMessages['pt']}</p>`;
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      switchLanguage('pt');
-    });
-  </script>
 
   <style>
     body {
@@ -58,15 +22,7 @@
       color: #333;
     }
 
-    /* 🏁 Top Banner */
-    <!-- 🏁 Top Banner -->
-.banner-logo {
-  max-width: 20px;
-  height: auto;
-  margin-bottom: 5px;
-  border-radius: 3px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-}
+    /* Banner do topo */
     .top-banner {
       background-color: #006D77;
       color: white;
@@ -83,15 +39,16 @@
       gap: 16px;
     }
 
-    .banner-title {
-      font-size: 1.9em;
-      margin: 0;
-      text-align: center;
+    .banner-logo {
+      max-width: 120px;
+      height: auto;
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     }
 
     .banner-subtitle {
       font-size: 1.9em;
-      margin: 5px 0 0;
+      margin: 0;
       color: #f0f0f0;
       text-align: center;
     }
@@ -103,34 +60,12 @@
       border-left: 4px solid #FFA000;
       border-radius: 6px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      font-size: 0.65em;
-      display: inline-block;
+      font-size: 1.05em;
       text-align: center;
       max-width: 250px;
     }
 
-  .language-select {
-  appearance: none; /* Hide native arrow */
-  background-image: url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNjY2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiI+PHBhdGggZD0iTTMgNSA2IDggOSA1Ii8+PC9zdmc+");
-  background-repeat: no-repeat;
-  background-position: right 0.75em center;
-  background-size: 0.65em;
-  padding-right: 2em; /* Space for arrow */
-  font-size: 1em;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-    .lang-section {
-      display: none;
-      opacity: 0;
-      transition: opacity 0.5s ease-in-out;
-    }
-
-    .active {
-      display: block;
-      opacity: 1;
-    }
-
+    /* Seções */
     details {
       background: #fff;
       margin: 16px 0;
@@ -149,342 +84,148 @@
       font-weight: 600;
       font-size: 1.1em;
       cursor: pointer;
-      display: flex;
-      align-items: center;
+    }
+
+    .main-summary {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .inner {
+      margin-left: 20px;
+      margin-top: 10px;
     }
 
     p {
       margin: 6px 0;
     }
 
-    footer {
-      margin-top: 40px;
-      font-size: 0.9em;
+    video {
+      width: 100%;
+      margin-top: 8px;
+      border-radius: 6px;
+    }
+
+    .copy-btn {
+      margin-top: 6px;
+      padding: 6px 14px;
+      font-size: 0.95em;
+      border: none;
+      border-radius: 4px;
+      background: #006D77;
+      color: white;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #005860;
+    }
+
+    .welcome {
       text-align: center;
-      color: #666;
+      font-size: 1.4em;
+      margin-top: 30px;
+      color: #006D77;
     }
   </style>
 </head>
 
 <body>
   <main>
-<!-- 🏁 Top Banner -->
-<header class="top-banner">
-  <div class="banner-content">
-    <img src="Logo8.jpg" alt="Logo Alto da Vila Progresso" class="banner-logo">
-   
-    <h2 id="subheader-title" class="banner-subtitle">Guia da Casa</h2>
-    <div id="voltage-warning" class="voltage-box">
-      ⚠️ <strong>Atenção:</strong> Rede Elétrica 220V
-    </div>
-  
-  </div>
-</header>
-  <select aria-label="Selecionar idioma" onchange="switchLanguage(this.value)" class="language-select">
-      <option value="pt">🇧🇷 Português</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="es">🇪🇸 Español</option>
-    </select>
+    <!-- Banner do topo -->
+    <header class="top-banner">
+      <div class="banner-content">
+        <img src="Logo8.jpg" alt="Logo Alto da Vila Progresso" class="banner-logo">
+        <h1 class="banner-subtitle">Guia da Casa</h1>
+        <div class="voltage-box">
+          ⚠️ <strong>Atenção:</strong> Rede Elétrica 220V
+        </div>
+      </div>
+    </header>
 
+    <!-- Guia Rápido -->
+    <details>
+      <summary class="main-summary">🚪 Guia Rápido</summary>
+      <div class="inner">
 
-  </main>
-</body>
-</html>
-    
-    <!-- 🧠 Language Switch Script -->
-    <script>
-      function switchLanguage(lang) {
-        // Show/hide language sections
-        document.querySelectorAll('.lang-section').forEach(section => {
-          section.classList.remove('active');
-        });
-        const selectedSection = document.getElementById(lang);
-        if (selectedSection) {
-          selectedSection.classList.add('active');
-        }
+        <details>
+          <summary>📍 Endereço</summary>
+          <p>🏠 Rua Capitão Curado, 323 – Vila Progresso, Jundiaí – SP</p>
+          <p>🗺️ <a href="https://maps.app.goo.gl/7fH2aEjoKZjnimcf9" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+        </details>
 
-        // Update subheader
-        const subheader = document.getElementById('subheader-title');
-        const titles = {
-          pt: 'Guia da Casa',
-          en: 'House Guide',
-          es: 'Guía de la Casa'
-        };
-        subheader.textContent = titles[lang] || titles['pt'];
+        <details>
+          <summary>🔑 Instruções para pegar a chave</summary>
+          <p>A chave fica em um "LockBox" na parede do lado esquerdo da casa.</p>
+          <p>Digite a senha recebida por mensagem no app do Airbnb no dia do check-in.</p>
+          <p>Assista ao vídeo abaixo para ver como abrir a caixa de chaves (senha demonstrativa):</p>
+          <video src="LockBox.mp4" controls poster="thumbnail.jpg" preload="metadata">
+            Seu navegador não suporta vídeos incorporados.
+          </video>
+        </details>
 
-        // Update voltage warning
-        const voltage = document.getElementById('voltage-warning');
-        const voltageMessages = {
-          pt: '⚠️ <strong>Atenção:</strong> Rede Elétrica 220V',
-          en: '⚠️ <strong>Attention:</strong> Electrical System 220V',
-          es: '⚠️ <strong>Atención:</strong> Red Eléctrica 220V'
-        };
-        voltage.innerHTML = `<p style="margin:0; font-size:1.05em; color:#444;">${voltageMessages[lang] || voltageMessages['pt']}</p>`;
-      }
+        <details>
+          <summary>📶 Wi-Fi</summary>
+          <p>🔒 Rede: <strong>Casa323-5G</strong></p>
+          <p>🔒 Senha: <strong>Curado@323</strong></p>
+          <button class="copy-btn" onclick="copiarSenha(this, 'Curado@323')">Copiar Senha</button>
+        </details>
 
-      // Auto-load Portuguese on page load
-      document.addEventListener('DOMContentLoaded', function () {
-        switchLanguage('pt');
-      });
-    </script>
+        <details>
+          <summary>🗑️ Coleta de Lixo</summary>
+          <p>🍂 Orgânico: terça, quinta e sábado, após as 19h.</p>
+          <p>♻️ Reciclável: segunda e sexta, após as 19h.</p>
+        </details>
 
-    <!-- 🇧🇷 Português -->
-       <div id="pt" class="lang-section">
-      <details style="margin-top:20px">
-        <summary style="font-size:18px; font-weight:bold">🚪 Guia Rápido </summary>
-        <div style="margin-left:20px; margin-top:10px">
-      
-      <details>
-        <summary>📍 Endereço </summary>
-        <p>🏠 Rua Capitão Curado, 323 – Vila Progresso, Jundiaí – SP</p>
-        <p>🗺️ <a href="https://maps.app.goo.gl/7fH2aEjoKZjnimcf9" target="_blank">Abrir no Google Maps</a></p>
-      </details>
+      </div>
+    </details>
 
-  <details>
-      <summary>🔑 Instruções para pegar a chave</summary>
-     <p> * A chave fica em um "LockBox" na parede do lado esquerdo da casa * </p>
-     <p> Digite a Senha recebida por mensagem no app do Airbnb no dia do Check-in </p>
-     <p>  Assista ao vídeo abaixo de como acessar a caixa de chaves (senha demonstrativa):</p>
-     <video src="LockBox.mp4" controls width="100%" poster="thumbnail.jpg">
-       Seu navegador não suporta vídeos incorporados.
-     </video>
-     </details>
-
-      <details>
-        <summary>📶 Wi-Fi</summary> 
-        <p>🔒 Wi-Fi: <strong>Casa323-5G</strong></p> 
-        <p>🔒 Senha: <strong>Curado@323</strong></p> 
-        <button onclick="navigator.clipboard.writeText('Curado@323')">Copiar Senha</button>
-      </details>
-
-      <details>
-        <summary>🗑️ Coleta de Lixo</summary>
-        <p>🍂 Orgânico: Terça, Quinta e Sábado após 19h.</p>
-        <p>♻️ Reciclável: Segunda e Sexta após 19h.</p>
-       </details>
-
-    </div>
-  </details>
-      <details><summary>📁 Regras da Casa</summary>
-      <p>👥 Caso haja algum hóspede extra de última hora que não esteja incluído na reserva, pedimos a gentileza de nos informar para que possamos adicioná-lo corretamente (inclusive crianças).</p>
+    <!-- Regras da Casa -->
+    <details>
+      <summary>📁 Regras da Casa</summary>
+      <p>💬 Toda comunicação entre hóspede e anfitrião será feita exclusivamente pelo app do Airbnb.</p>
       <p>🐶 Vai trazer seu pet? Avise o anfitrião antes da chegada para incluí-lo na reserva e aplicar a taxa de hospedagem.</p>
       <p>🚭 Proibido fumar dentro da casa.</p>
-      <p>💡❄️ Não deixe luzes ou ar-condicionado ligados ao sair.</p>
-      <p>🚷 Não é permitido receber visitas sem previa autorização.</p>
-      <p>🚫🐾 Pedimos que visitas autorizadas não tragam animais de estimação.</p>
-      <p>🍽️ Use utensílios e equipamentos com cuidado.</p>
-      <p>👶⚠️ Atenção com crianças nas escadas.</p>
-      <p>🔕 Horário de silêncio: das 22h às 7h, todos os dias.</p>
-      <p>🎶🗣️ Músicas e conversas altas não devem ser ouvidas pelas casas vizinhas em nenhum momento.</p>
-    </details>
-    <details><summary>❄️ Ar-Condicionado</summary>
-      <p>🚪🪟 Mantenha portas e janelas fechadas com ar ligado.</p>
-      <p>🌡️ Temperatura ideal: 22–23°C.</p>
-    </details>
-
-    <details><summary>🔥 Churrasqueira</summary>
-      <p>🚰 Para usar água na pia localizada na churrasqueira é preciso abrir o registro que fica perto do banheiro na parte de baixo da casa. (registro fica fechado, pois a água e da rua tem muita pressão, podendo causar rompimento de canos) .</p>
+      <p>🚷 Não é permitido receber visitas sem prévia autorização.</p>
+      <p>🍽️ Use os utensílios, equipamentos e o enxoval da casa com cuidado.</p>
+      <p>🔕 Horário de silêncio: das 22h às 8h, todos os dias.</p>
+      <p>🚰 Para usar a pia da churrasqueira, é preciso abrir o registro que fica perto do banheiro, na parte de baixo da casa. O registro fica fechado porque a água da rua tem muita pressão e pode romper os canos.</p>
       <p>🚰 Após o uso, feche o registro de água.</p>
-      <p>🧹 Após o uso, deixe o ambiente limpo e organizado.</p>
-      <p>🧽 Limpar a grelha.</p>
-      <p>🍴 Utensílios da cozinha devem ser lavados e devolvidos.</p>
-      <p>🚫🔥 Não jogue água na brasa.</p>
-      <p>🔉 Ouça música em volume moderado.</p>
-      <p>🗑️ Recolha o lixo.</p>
-    </details>
-    <details><summary>⬇️ Parte Inferior da casa</summary>
-      <p>🚪 Mantenha portas de vidro e portão fechados quando não estiver usando.</p>
-      <p>💡 Apague as luzes ao sair.</p>
-    </details>
-    <details><summary>🌳 Jardim</summary>
-      <p>🌲Em estadias de mais de uma semana, o jardim sera acessado, com aviso previo de dia e hora, pela area externa da casa para ser regado.</p>
-      <p>🚫🌲 Não subir nas árvores.</p>
-      <p>🚫🍏 Não colher frutas verdes.</p>
-      <p>🚫🌿 Não danificar plantas.</p>
-      <p>🐶💩 Recolher os dejetos do pet.</p>
-    </details>
-    <details>
-  <summary>✅ Check-Out – Check List </summary>
-  <p>⏰ Cumpra o horário de check-out para prepararmos a casa com atenção para os próximos hóspedes.</p>
-  <p>📅 Favor informar o anfitrião da sua saída assim que devolver a chave no Lockbox</p>
-  <p>🗑️ Ensacar o lixo e deixar nas latas de lixo.</p>
-  <p>🥫 Deixar alimentos/bebidas indesejados na geladeira ou balcão da cozinha.</p>
-  <p>🧼 Manter a casa em condição razoável de limpeza. Sujeira excessiva pode gerar taxa adicional.</p>
-  <p>🔒 Trancar todas as janelas e portas.</p>
-  <p>📦 Não remover itens do inventário. Substituições poderão ser cobradas.</p>
-  <p>📋 Informar qualquer dano ou perda.</p>
-  <p>🔥 Limpar a churrasqueira após o uso. A equipe de limpeza não é responsável por ela.</p>
-</details>
-
-<p style="text-align:center; font-size:1.4em; margin-top:30px; color:#006D77;">
- 👋 <span class="Bem-Vindo-message">Sejam muito Bem-vindos(as) e Aproveite sua Estadia!</span>
-</p>
-  </div>
-  <!-- English -->
- <div id="en" class="lang-section">
-  <details style="margin-top:20px">
-    <summary style="font-size:18px; font-weight:bold">🚪 Quick Guide </summary>
-    <div style="margin-left:20px; margin-top:10px">
-
-      <details><summary>📍 Property Address</summary>
-        <p>🏠 Rua Capitão Curado, 323 – Vila Progresso, Jundiaí – SP</p>
-        <p>🗺️ <a href="https://maps.app.goo.gl/7fH2aEjoKZjnimcf9" target="_blank">Open in Google Maps</a></p>
-      </details>
-
-      <details><summary>🔑 Key Pickup Instructions</summary>
-        <p>Watch the demo video below to see how to access the lockbox:</p>
-        <video src="Key.mp4" controls width="100%" poster="thumbnail.jpg">
-          Your browser does not support embedded videos.
-        </video>
-      </details>
-
-      <details><summary>📶 Wi-Fi</summary> 
-        <p>🔒 Wi-Fi: <strong>Casa323-5G</strong></p> 
-        <p>🔒 PWD: <strong>Curado@323</strong></p> 
-        <button onclick="navigator.clipboard.writeText('Curado@323')">Copy PWD</button>
-      </details>
-
-    </div>
-  </details>
-    <details><summary>📁 House Rules</summary>
-      <p>🚭 No smoking inside the house.</p>
-      <p>💡❄️ Don’t leave lights or A/C running when leaving.</p>
-      <p>🚷 No visitors without prior approval.</p>
-      <p>🍴 Use utensils with care.</p>
-      <p>👶⚠️ Watch children near stairs.</p>
-      <p>🔕 Quiet hours: 10 PM to 7 AM.</p>
-      <p>🔉 Keep music low to avoid disturbing neighbors.</p>
-    </details>
-    <details><summary>❄️ Air Conditioning</summary>
-      <p>🚪🪟 Keep windows and doors closed when using A/C.</p>
-      <p>🌡️ Ideal temperature: 72–74°F.</p>
-    </details>
-    <details><summary>🗑️ Trash Collection</summary>
-      <p>🍂 Organic: Tue, Thu & Sat after 7 PM.</p>
-      <p>♻️ Recycling: Mon & Fri after 7 PM.</p>
-    </details>
-    <details><summary>🔥 Barbecue Area</summary>
-      <p>🚰 Open valve near downstairs bathroom.</p>
-      <p>🔒 Close after use.</p>
-      <p>🧼 Clean and organize the space.</p>
-      <p>🧽 Clean the grill.</p>
-      <p>🍽️ Return clean utensils.</p>
-      <p>🚫🔥 Never pour water on hot charcoal.</p>
-      <p>🔉 Keep music moderate.</p>
-      <p>🗑️ Dispose of trash properly.</p>
-    </details>
-    <details><summary>⬇️ Lower Level</summary>
-      <p>🚪 Keep glass doors and gate closed.</p>
-      <p>💡 Turn off lights when leaving.</p>
-    </details>
-    <details><summary>🌳 Garden</summary>
-      <p>🚫🌲 Do not climb trees.</p>
-      <p>🚫🍏 Do not pick green fruit.</p>
-      <p>🚫🌿 Do not damage plants.</p>
-      <p>🐶💩 Clean up after pets.</p>
-    </details>
-  <details><summary>✅ Check-Out – Check List</summary>
-<p>⏰ Please check out on time so we can prepare the home carefully for the next guests.</p>
-<p>📅 If leaving earlier than scheduled, let us know at least 1 day in advance during business hours.</p>
-<p>🗑️ Bag all trash and place it in the garbage bins.</p>
-<p>🥫 Leave any unwanted food or drinks in the fridge or on the kitchen counter.</p>
-<p>🧼 Keep the home in a reasonably clean condition. Excessive mess may result in an extra fee.</p>
-<p>🔒 Lock all windows and doors.</p>
-<p>📦 Do not remove any inventory items. Replacements may be charged.</p>
-<p>📋 Report any damage or missing items.</p>
-<p>🔥 Clean the barbecue grill after use. The cleaning team is not responsible for it.</p>
-  </details>
-      
-   <p style="text-align:center; font-size:1.1em; margin-top:30px; color:#006D77;">
-  👋 <span class="welcome-message">Welcome and Enjoy!</span>
-</p>
-
-  </div>
-  <!-- Spanish -->
- <div id="es" class="lang-section">
-  <details style="margin-top:20px">
-    <summary style="font-size:18px; font-weight:bold">🚪 Guía Rápida </summary>
-    <div style="margin-left:20px; margin-top:10px">
-
-    <details>
-      <summary>📍 Dirección de la Propiedad</summary>
-      <p>🏠 Rua Capitão Curado, 323 – Vila Progresso, Jundiaí – SP</p>
-      <p>🗺️ <a href="https://maps.app.goo.gl/7fH2aEjoKZjnimcf9" target="_blank">Abrir no Google Maps</a></p>
     </details>
 
-    <details>
-      <summary>🔑 Instrucciones para recoger la llave</summary>
-      <p>Assista ao vídeo demonstrativo abaixo para entender como acessar a caixa de chaves:</p>
-      <video src="Llave.mp4" controls width="100%" poster="thumbnail.jpg">
-        Seu navegador não suporta vídeos incorporados.
-      </video>
-    </details>
+    <p class="welcome">👋 Sejam muito bem-vindos(as) e aproveitem a estadia!</p>
+  </main>
 
-    <details>
-      <summary>📶 Wi-Fi</summary> 
-      <p>🔒 Wi-Fi: <strong>Casa323-5G</strong></p> 
-      <p>🔒 Senha: <strong>Curado@323</strong></p> 
-      <button onclick="navigator.clipboard.writeText('Curado@323')">🔒 Copiar la clave de acceso
+  <script>
+    function copiarSenha(botao, texto) {
+      function sucesso() {
+        const original = botao.textContent;
+        botao.textContent = 'Copiado! ✅';
+        setTimeout(function () { botao.textContent = original; }, 2000);
+      }
 
-</button>
-    </details>
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(sucesso).catch(fallback);
+      } else {
+        fallback();
+      }
 
-  </div>
-</details>
-        <details><summary>📁 Reglas de la Casa</summary>
-      <p>🚭 Prohibido fumar dentro de la casa.</p>
-      <p>💡❄️ No deje luces encendidas ni aire acondicionado al salir.</p>
-      <p>🚷 No se permiten visitas sin autorización previa.</p>
-      <p>🍴 Utilice los utensilios con cuidado.</p>
-      <p>👶⚠️ Vigile a los niños cerca de las escaleras.</p>
-      <p>🔕 Horario de silencio: de 22:00 a 7:00.</p>
-      <p>🔉 Mantenga el volumen bajo para no molestar a los vecinos.</p>
-    </details>
-    <details><summary>❄️ Aire Acondicionado</summary>
-      <p>🚪🪟 Mantenga puertas y ventanas cerradas cuando esté encendido.</p>
-      <p>🌡️ Temperatura ideal: 22–23°C.</p>
-    </details>
-    <details><summary>🗑️ Recolección de Basura</summary>
-      <p>🍂 Orgánica: Martes, Jueves y Sábado después de las 19h.</p>
-      <p>♻️ Reciclables: Lunes y Viernes después de las 19h.</p>
-    </details>
-    <details><summary>🔥 Parrilla</summary>
-      <p>🚰 Abra la válvula cerca del baño inferior.</p>
-      <p>🔒 Ciérrela después de usar
-              <p>🧼 Limpie y organice el área.</p>
-      <p>🧽 Limpie la parrilla.</p>
-      <p>🍽️ Devuelva los utensilios limpios.</p>
-      <p>🚫🔥 No eche agua sobre las brasas.</p>
-      <p>🔉 Mantenga el volumen moderado.</p>
-      <p>🗑️ Recoja la basura y deséchela correctamente.</p>
-    </details>
-    <details><summary>⬇️ Parte Inferior de la Casa </summary>
-      <p>🚪 Mantenga cerradas las puertas de vidrio y el portón.</p>
-      <p>💡 Apague las luces al salir.</p>
-    </details>
-    <details><summary>🌳 Jardín</summary>
-      <p>🚫🌲 No se suba a los árboles.</p>
-      <p>🚫🍏 No recoja frutas verdes.</p>
-      <p>🚫🌿 No dañe las plantas.</p>
-      <p>🐶💩 Recoja los desechos de las mascotas.</p>
-      </details>
+      function fallback() {
+        const campo = document.createElement('textarea');
+        campo.value = texto;
+        campo.style.position = 'fixed';
+        campo.style.opacity = '0';
+        document.body.appendChild(campo);
+        campo.select();
+        try { document.execCommand('copy'); sucesso(); } catch (e) {}
+        document.body.removeChild(campo);
+      }
+    }
+  </script>
+</body>
+</html>
 
-   <details> <summary>✅ Lista de Salida</summary>
-<p>⏰ Cumpla con el horario de salida para que podamos preparar la casa con atención para los próximos huéspedes.</p>
-<p>📅 Si va a salir antes del horario previsto, avísenos con 1 día de anticipación durante el horario comercial.</p>
-<p>🗑️ Ensacar la basura y dejarla en los botes de basura.</p>
-<p>🥫 Deje alimentos o bebidas no deseados en la nevera o en la encimera de la cocina.</p>
-<p>🧼 Mantenga la casa en condiciones razonables de limpieza. La suciedad excesiva puede generar un cargo adicional.</p>
-<p>🔒 Cierre todas las ventanas y puertas.</p>
-<p>📦 No retire artículos del inventario. Las reposiciones podrán ser cobradas.</p>
-<p>📋 Informe cualquier daño o pérdida.</p>
-<p>🔥 Limpie la parrilla después de usarla. El equipo de limpieza no se encarga de ella.</p>
- </details>
-<p style="text-align:center; font-size:1.1em; margin-top:30px; color:#006D77;">
-  👋 <span class="Bien-message">¡Bienvenido(a) y disfrute!</span>
-</p>
-
-     </div>
+ 
 
 
 
